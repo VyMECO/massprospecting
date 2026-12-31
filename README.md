@@ -2,15 +2,13 @@
 
 ### TL;DR
 
-An intelligent workflow automation platform combining API integrations and browser-based RPA to automate virtually any digital task.
+An AI workflow automation platform to build **scraping** and **outreach systems**.
 
 ### What is MassProspecting?
 
-MassProspecting is a powerful workflow automation platform that combines API integrations with browser-based automation (RPA) to connect and orchestrate virtually any digital service.
+MassProspecting is a powerful workflow automation platform that combines API integrations with browser-based automation (RPA) to connect and orchestrate virtually any **scraping** and **outreach task**.
 
-Unlike traditional platforms such as n8n, it can automate tasks even when no API is available, interacting directly with websites and web applications.
-
-From automated messaging on Facebook and LinkedIn to data extraction and complex business workflows, MassProspecting makes virtually any online process automatable.
+Unlike traditional platforms such as n8n —which require external services or custom scripts to handle browser automation— MassProspecting combines API integrations and built-in browser-based automation (RPA) in a single platform, allowing you to automate websites and web applications even when no API is available.
 
 ### Installation
 
