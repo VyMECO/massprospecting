@@ -43,10 +43,3 @@ From automated messaging on Facebook and LinkedIn to data extraction and complex
 - Outreaches
 - [Adaptative Sharding](../docs/305-adaptative-sharding.md)
 
-## Other Documentation
-
-1. **Users:** Find **Users Documentation** [here](https://docs.connectionsphere.com).
-
-2. **Employees:** Request access to our **FileSystem** [here](https://drive.google.com/drive/folders/1zJQDeTdebTAGS9hDSkrMbWzbLgSEMEGZ?usp=sharing).
-
-3. **Developers:** Find official bug tracking [here](https://github.com/connection-sphere/.github/issues). 
