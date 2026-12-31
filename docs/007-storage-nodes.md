@@ -15,6 +15,6 @@ saas start --node=storage01 --root
 
 ## Accessing 
 
-[https://strg01.connectionsphere.com](https://strg01.connectionsphere.com)
+[https://strg01.foo.com](https://strg01.foo.com)
 
 

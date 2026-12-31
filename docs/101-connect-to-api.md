@@ -8,7 +8,7 @@ require 'mass-client'
 
 Mass.set(
 	api_key: '<su api key>',
-	api_url: 'https://connectionsphere.com',
+	api_url: 'https://foo.com',
 	api_port: 443,
 	backtrace: true,
 )

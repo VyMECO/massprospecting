@@ -140,7 +140,7 @@ Run the script below to register the initial configuration of:
 ```bash
 export RUBYLIB=~/code1/sdk && \
 cd ~/code1/secret/mass && \
-ruby seed.rb --server_url https://connectionsphere.com --api_key <su api key>
+ruby seed.rb --server_url https://foo.com --api_key <su api key>
 ```
 
 Edit the `seed.rb` script when you want to register new configurations.

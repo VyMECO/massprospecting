@@ -23,7 +23,7 @@ For more information refer to [this article](https://github.com/leandrosardi/bla
 1. Open Cloudflare Zero Trust.
 2. Go to **Networks** -> **Tunnels**.
 3. Create a new tunnel (Cloudflared connector).
-4. Add a **Public Hostname** such as `w00a.connectionsphere.com`.
+4. Add a **Public Hostname** such as `w00a.foo.com`.
 5. Set service type to **SSH** and destination to `localhost:22`.
 6. Copy the tunnel connector token (`eyJ...`).
 
@@ -74,7 +74,7 @@ sudo apt-get install -f -y
 SSH through Cloudflare:
 
 ```bash
-ssh -o ProxyCommand="cloudflared access ssh --hostname %h" blackstack@w00a.connectionsphere.com
+ssh -o ProxyCommand="cloudflared access ssh --hostname %h" blackstack@w00a.foo.com
 ```
 
 ## Troubleshooting

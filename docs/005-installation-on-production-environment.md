@@ -16,7 +16,7 @@ Only one master node is required, so you likely will perform this task once.
 BlackOps.add_node({
     :name => 'master',
     :ip => '195.........21',
-    :domain => 'connectionsphere.com',
+    :domain => 'foo.com',
     # ssh passwords
     :ssh_password => '...',
     :ssh_root_password => '...',
@@ -53,7 +53,7 @@ saas start --node=master --root
     BlackOps.add_node({
         :name => key.to_s,
         :ip => value.to_s,
-        :domain => "#{key.to_s}.connectionsphere.com",
+        :domain => "#{key.to_s}.foo.com",
         # ssh passwords
         :ssh_password => '...',
         :ssh_root_password => '...',
@@ -84,7 +84,7 @@ Such a list is used to allocate new **subaccounts**.
 :slaves => [{
     ...
 }, {
-    :url_port => 'free02.connectionsphere.com:443',
+    :url_port => 'free02.foo.com:443',
     ...
 }],
 ```

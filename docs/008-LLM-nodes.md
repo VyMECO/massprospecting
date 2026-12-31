@@ -15,4 +15,4 @@ saas start --node=ai01 --root
 
 ## Accessing 
 
-[http://ai01.connectionsphere.com:3000](http://ai01.connectionsphere.com:3000)
+[http://ai01.foo.com:3000](http://ai01.foo.com:3000)

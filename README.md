@@ -12,7 +12,7 @@ Unlike traditional platforms such as n8n —which require external services or c
 
 ### Installation
 
-- [ConnectionSphere Architecture](../main/docs/001-connectionsphere-architecture.md)
+- [MassProspecting Architecture](../main/docs/001-massprospecting-architecture.md)
 - [Installation on Local Environment](../main/docs/002-installation-on-local-environment.md)
 - [Running on Local Environment](../main/docs/003-running-on-local-environment.md)
 - [List of Processes](../main/docs/004-list-of-processes.md)
