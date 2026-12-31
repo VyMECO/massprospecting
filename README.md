@@ -14,20 +14,20 @@ From automated messaging on Facebook and LinkedIn to data extraction and complex
 
 ### Installation
 
-- [ConnectionSphere Architecture](../docs/001-connectionsphere-architecture.md)
-- [Installation on Local Environment](../docs/002-installation-on-local-environment.md)
-- [Running on Local Environment](../docs/003-running-on-local-environment.md)
-- [List of Processes](../docs/004-list-of-processes.md)
-- [Installation on Production Environment](../docs/005-installation-on-production-environment.md)
-- [Running Workers On-Premise](../docs/006-running-workers-on-premise.md)
-- [Storage Nodes](../docs/007-storage-nodes.md)
-- [LLM Nodes](../docs/008-LLM-nodes.md)
+- [ConnectionSphere Architecture](../main/docs/001-connectionsphere-architecture.md)
+- [Installation on Local Environment](../main/docs/002-installation-on-local-environment.md)
+- [Running on Local Environment](../main/docs/003-running-on-local-environment.md)
+- [List of Processes](../main/docs/004-list-of-processes.md)
+- [Installation on Production Environment](../main/docs/005-installation-on-production-environment.md)
+- [Running Workers On-Premise](../main/docs/006-running-workers-on-premise.md)
+- [Storage Nodes](../main/docs/007-storage-nodes.md)
+- [LLM Nodes](../main/docs/008-LLM-nodes.md)
 
 ### Getting Started
 
-- [Connect to API](../docs/101-connect-to-api.md)
-- [Seed Configuration](../docs/102-seed-configuration.md)
-- [Seed Resources](../docs/103-seed-resources.md)
+- [Connect to API](../main/docs/101-connect-to-api.md)
+- [Seed Configuration](../main/docs/102-seed-configuration.md)
+- [Seed Resources](../main/docs/103-seed-resources.md)
 
 ### Servers 
 
@@ -41,5 +41,5 @@ From automated messaging on Facebook and LinkedIn to data extraction and complex
 - Sources
 - Enrichments
 - Outreaches
-- [Adaptative Sharding](../docs/305-adaptative-sharding.md)
+- [Adaptative Sharding](../main/docs/305-adaptative-sharding.md)
 
