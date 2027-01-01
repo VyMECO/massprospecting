@@ -1,0 +1,12 @@
+2027-01-01 15:31:35: Pattern: [0;34;49m(all)[0m
+2027-01-01 15:31:35: Bring Contabo instances (page 1)... [0;33;49mskip[0m (connection not defined)
+2027-01-01 15:31:35: Get nodes defined in configuration... [0;32;49mdone[0m (total: [0;34;49m3[0m)
+2027-01-01 15:31:39: [0;31;49mAuthentication failed for user mass@127.0.0.1
+/__enclose_io_memfs__/lib/ruby/gems/3.1.0/gems/net-ssh-7.3.0/lib/net/ssh.rb:275:in `start'
+/__enclose_io_memfs__/lib/ruby/gems/3.1.0/gems/blackstack-nodes-1.2.21/lib/blackstack-nodes.rb:118:in `connect'
+/__enclose_io_memfs__/local/cli/list.rb:81:in `block in <top (required)>'
+/__enclose_io_memfs__/local/cli/list.rb:72:in `each'
+/__enclose_io_memfs__/local/cli/list.rb:72:in `<top (required)>'
+/__enclose_io_memfs__/local/cli/saas.rb:29:in `load'
+/__enclose_io_memfs__/local/cli/saas.rb:29:in `<main>'[0m
+

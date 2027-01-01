@@ -81,10 +81,6 @@ TINYMCE_API_KEY = ENV['TINYMCE_API_KEY'] || ''
 # AdsPower
 ADSPOWER_API_KEY = ENV['ADSPOWER_API_KEY'] || ''
 
-# Vymeco/DropBox API
-VYMECO_API_KEY = ENV['VYMECO_API_KEY'] || ''
-DROPBOX_REFRESH_TOKEN = ENV['DROPBOX_REFRESH_TOKEN'] || ''
-
 # Postmark
 POSTMARK_API_KEY = ENV['POSTMARK_API_KEY'] || ''
 
@@ -107,20 +103,6 @@ AWS_S3_REGION = ENV['AWS_S3_REGION'] || ''
 AWS_S3_ACCESS_KEY_ID = ENV['AWS_S3_ACCESS_KEY_ID'] || ''
 AWS_S3_SECRET_ACCESS_KEY = ENV['AWS_S3_SECRET_ACCESS_KEY'] || ''
 AWS_S3_BUCKET_NAME = ENV['AWS_S3_BUCKET_NAME'] || ''
-
-# Proxy-Cheap
-PROXYCHEAP_API_KEY = ENV['PROXYCHEAP_API_KEY'] || ''
-PROXYCHEAP_SECRET = ENV['PROXYCHEAP_SECRET'] || ''
-
-# ElevenLabs / PostPilot
-ELEVENLABS_API_KEY = ENV['ELEVENLABS_API_KEY'] || ''
-POSTPILOT_OPENAI_APIKEY = ENV['POSTPILOT_OPENAI_APIKEY'] || ''
-POSTPILOT_OPENAI_MODEL = ENV['POSTPILOT_OPENAI_MODEL'] || ''
-
-# PayPal / I2P
-PAYPAL_IPN_LISTENER = ENV['PAYPAL_IPN_LISTENER'] || ''
-PAYPAL_BUSINESS_EMAIL = ENV['PAYPAL_BUSINESS_EMAIL'] || ''
-PAYPAL_ORDERS_URL = ENV['PAYPAL_ORDERS_URL'] || ''
 
 # Setup Contabo credentials for merging Contabo infrastructure with nodes defined here.
 # Automated nodes allocation and monitoring is not available yet.
@@ -240,12 +222,6 @@ BlackOps.set(
         :adspower_api_key => ADSPOWER_API_KEY,
     },
 
-    # Proxy-Cheap credentials (optional)
-    :proxycheap => {
-        :proxycheap_api_key => PROXYCHEAP_API_KEY,
-        :proxycheap_secret => PROXYCHEAP_SECRET,
-    },
-
     # nodes are hosted by Contabo
     :contabo => {
         :contabo_client_id     => CONTABO_CLIENT_ID,
@@ -310,10 +286,6 @@ BlackOps.set(
 
         :my_s3_api_key => MY_S3_API_KEY,
 
-        # Vymeco/DropBox API (optional)
-        :vymeco_api_key => VYMECO_API_KEY,
-        :dropbox_refresh_token => DROPBOX_REFRESH_TOKEN,
-
         # Used to sign and encrypt session cookies for security. This should be a long,
         # random, and unique string. In production, do NOT hardcode this — Setup it in
         # your BlackOpsFile.
@@ -327,16 +299,6 @@ BlackOps.set(
         :aws_s3_access_key_id => AWS_S3_ACCESS_KEY_ID,
         :aws_s3_secret_access_key => AWS_S3_SECRET_ACCESS_KEY,
         :aws_s3_bucket_name => AWS_S3_BUCKET_NAME,
-
-        # ElevenLabs / PostPilot (optional)
-        :elevenlabs_api_key => ELEVENLABS_API_KEY,
-        :postpilot_openai_apikey => POSTPILOT_OPENAI_APIKEY,
-        :postpilot_openai_model => POSTPILOT_OPENAI_MODEL,
-
-        # PayPal / I2P (optional)
-        :paypal_ipn_listener => PAYPAL_IPN_LISTENER,
-        :paypal_business_email => PAYPAL_BUSINESS_EMAIL,
-        :paypal_orders_url => PAYPAL_ORDERS_URL,
 
         # name of database to connect
         :postgres_database => 'mass.master',
@@ -414,10 +376,6 @@ BlackOps.set(
 
         :my_s3_api_key => MY_S3_API_KEY,
 
-        # Vymeco/DropBox API (optional)
-        :vymeco_api_key => VYMECO_API_KEY,
-        :dropbox_refresh_token => DROPBOX_REFRESH_TOKEN,
-
         # DEPRECATED - AWS/S3 configuration
         :aws_s3_region => AWS_S3_REGION,
         :aws_s3_access_key_id => AWS_S3_ACCESS_KEY_ID,
@@ -492,10 +450,6 @@ BlackOps.set(
         # Reference: https://github.com/vymeco/developer-documentation/issues/828
         :my_s3_api_key => MY_S3_API_KEY,
 
-        # Vymeco/DropBox API (optional)
-        :vymeco_api_key => VYMECO_API_KEY,
-        :dropbox_refresh_token => DROPBOX_REFRESH_TOKEN,
-
         # DEPRECATED - AWS/S3 configuration
         :aws_s3_region => AWS_S3_REGION,
         :aws_s3_access_key_id => AWS_S3_ACCESS_KEY_ID,
@@ -569,7 +523,6 @@ BlackOps.add_node({
     @t[:ssh],
     @t[:postgres],
     @t[:git],
-    @t[:proxycheap],
     @t[:adspower],
     @t[:contabo],
     @t[:commons],
