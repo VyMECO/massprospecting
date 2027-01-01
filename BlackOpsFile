@@ -82,22 +82,27 @@ POSTGRES_PORT = 5432
 #MY_S3_API_KEY = "<write-here>" 
 
 # Transactional email configuration
-SMTP_USER = '<write-here>' # provided by PostMark - this is for sending transactional emails.
-SMTP_PASSWORD = '<write-here>' # provided by PostMark - this is for sending transactional emails.
-SMTP_URL = 'smtp.postmarkapp.com'
-SMTP_PORT = 2525
-SMTP_SENDER_EMAIL = '<write-here>'
-SMTP_FROM_EMAIL = '<write-here>'
-SMTP_FROM_NAME = '<write-here>'
-SMTP_TRACKING_DOMAIN_PROTOCOL = 'https'
-SMTP_TRACKING_DOMAIN_PORT = 443
+# Uncomment this piece of code if you implement transactional emails.
+#
+#SMTP_USER = '<write-here>' # provided by PostMark - this is for sending transactional emails.
+#SMTP_PASSWORD = '<write-here>' # provided by PostMark - this is for sending transactional emails.
+#SMTP_URL = 'smtp.postmarkapp.com'
+#SMTP_PORT = 2525
+#SMTP_SENDER_EMAIL = '<write-here>'
+#SMTP_FROM_EMAIL = '<write-here>'
+#SMTP_FROM_NAME = '<write-here>'
+#SMTP_TRACKING_DOMAIN_PROTOCOL = 'https'
+#SMTP_TRACKING_DOMAIN_PORT = 443
 
 # Setup Contabo credentials for merging Contabo infrastrucutre with nodes defined here.
 # Automated nodes allocation and monitoring is not available yet
-CONTABO_CLIENT_ID = "<write-here>"
-CONTABO_SECRET = "<write-here>"
-CONTABO_API_USER = "<write-here>"
-CONTABO_API_PASSWORD = "<write-here>"
+# 
+# Uncomment this piece of code if you want to add monitoring features, or automatically allocate/release nodes.
+#
+#CONTABO_CLIENT_ID = "<write-here>"
+#CONTABO_SECRET = "<write-here>"
+#CONTABO_API_USER = "<write-here>"
+#CONTABO_API_PASSWORD = "<write-here>"
 
 # BlackOps Configurations
 #
