@@ -22,12 +22,11 @@ To save costs on AWS/S3 or similar services, we have developed our own **My.S3**
 
 - [MassProspecting Architecture](../main/docs/001-massprospecting-architecture.md)
 - [Local Deployment](../main/docs/002-local-deployment.md)
-- [Running on Local Environment](../main/docs/003-running-on-local-environment.md)
+- [On-Premise Deployment](../main/docs/003-on-premise-deployment.md)
 - [List of Processes](../main/docs/004-list-of-processes.md)
-- [Installation on Production Environment](../main/docs/005-installation-on-production-environment.md)
-- [Running Workers On-Premise](../main/docs/006-running-workers-on-premise.md)
-- [Storage Nodes](../main/docs/007-storage-nodes.md)
-- [LLM Nodes](../main/docs/008-LLM-nodes.md)
+- [Workers Tunneling](../main/docs/005-workers-tunneling.md)
+- [Storage Nodes](../main/docs/006-storage-nodes.md)
+- [LLM Nodes](../main/docs/007-LLM-nodes.md)
 
 ### Getting Started
 

@@ -1,4 +1,4 @@
-# Installation On Production Environment
+# On-Premise Deployment
 
 This guide installs the master, slaves, workers nodes on a distributed mesh of nodes.
 

@@ -2,47 +2,107 @@
 
 This guide installs the full local stack (master, slave, worker) on the same machine using your `BlackOpsFile`.
 
-## Prerequisites
+Follow the steps below on a **fresh** installation of **Ubuntu 22.04**.
 
-1. You have the repositories under `~/code1`.
-2. The `saas` command is available in your shell (refer to the [BlackOps documentation](https://github.com/vymeco/blackops)).
-3. The file `~/code1/secret/local-ubuntu-22.04/BlackOpsFile` exists and defines:
-	- `localmaster`
-	- `localslave`
-	- `localworker`
-4. You can run commands as root using the password exported in `MYSAAS_ROOT_PASSWORD`.
+- [1. Install the `saas` command](#1-install-the-saas-command)
+- [2. Download the `BlackOpsFile`](#2-download-the-blackopsfile)
+- [3. Download Required Operations](#3-download-required-operations)
+- [4. Setup the Environment Variable `MYSAAS_ROOT_PASSWORD`](#4-setup-the-environment-variable-mysaas_root_password)
+- [5. Install the Environment](#5-install-the-environment)
+- [6. Start My.SaaS Service](#6-start-massprospecting-service)
+- [7. Login to My.SaaS](#7-login-to-massprospecting)
+- [8. Stop My.SaaS Service](#8-stop-massprospecting-service)
 
-## Install, Deploy, and Migrate
 
-Run this exact command:
+### 1. Install the `saas` command
 
-```bash
-export MYSAAS_ROOT_PASSWORD=<password of root> && \
-export MYSAAS_PASSWORD=<password of current user> && \
-export OPSLIB=~/code1/secret/local-ubuntu-22.04 && \
-saas install --node=localmaster --root && \
-saas deploy --node=localmaster && \
-saas deploy --node=localslave && \
-saas deploy --node=localworker && \
-saas migrations --node=localmaster && \
-saas migrations --node=localslave
+You need to [install the BlackOps's `saas` command](https://github.com/VyMECO/blackops?tab=readme-ov-file#install-the-saas-command) in your local environment.
+
+```
+wget https://github.com/VyMECO/blackops/raw/refs/heads/main/bin/saas--ubuntu-22.04
+sudo mv ./saas--ubuntu-22.04 /usr/bin/saas
+sudo chmod 755 /usr/bin/saas
 ```
 
-## What This Does
+### 2. Download the `BlackOpsFile`
 
-1. Exports SSH/root credentials and points `OPSLIB` to your local config.
-2. Installs base dependencies and services on `localmaster`.
-3. Deploys code for `localmaster`, `localslave`, and `localworker`.
-4. Runs database migrations for `localmaster` and `localslave`.
-5. Install [Grimmer](https://github.com/vymeco/grimmer), our agent for developers of ConnecionSphere.
+This is a basic configuration for installing a local environment.
 
-## Quick Validation
+If you want to know more about `BlackOpsFile`, refer to [this tutorial](https://github.com/VyMECO/blackops?tab=readme-ov-file#3-configuration-files).
 
-After the script finishes, run:
-
-```bash
-systemctl status postgresql
-ls ~/code1/master/.sandbox
+```
+cd ~ && \
+wget https://raw.githubusercontent.com/VyMECO/massprospecting/refs/heads/main/BlackOpsFile
 ```
 
-If you get `Node not found`, verify `OPSLIB` points to the folder that contains your `BlackOpsFile`.
+### 3. Download Required Operations
+
+Some `.op` files are required to install **My.SaaS** using [BlackOps](https://github.com/VyMECO/blackops).
+
+```
+cd ~ && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/hostname.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.install.ubuntu_22_04.base.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.install.ubuntu_22_04.adspower.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.install.ubuntu_22_04.postgresql.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.install.ubuntu_22_04.service.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.deploy.base.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.start.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.stop.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/monitoring.install.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/monitoring-client.install.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mass.master.install.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mass.slave.install.op && \
+wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mass.worker.install.op
+```
+
+### 4. Setup the Environment Variable `MYSAAS_ROOT_PASSWORD`
+
+```
+export MYSAAS_ROOT_PASSWORD=<root password of your local computer>
+```
+
+### 5. Install the Environment
+
+The line below will install 3 nodes, **master**, **slave** and **worker**.
+
+In a production environment, `master`, `slave` and `worker` are hosted in different servers (nodes).
+
+```
+saas install --config=./BlackOpsFile --node=* --root && \
+saas deploy --config=./BlackOpsFile --node=* && \
+saas migrations --config=./BlackOpsFile --node=master && \
+saas migrations --config=./BlackOpsFile --node=slave
+```
+
+### 6. Start MassProspecting Service
+
+```
+saas start --config=./BlackOpsFile --node=master --root && \
+saas start --config=./BlackOpsFile --node=slave --root && \
+saas start --config=./BlackOpsFile --node=worker --root
+```
+
+### 7. Login to MassProspecting
+
+If you are running over local HTTP (`http://127.0.0.1:3000`) and login does not persist after redirect, enable sandbox mode in the project root:
+
+```
+cd ~/code1/mass.master
+touch .sandbox
+```
+
+1. Visit [http://127.0.0.1:3000](http://127.0.0.1:3000).
+2. Access with default credentials:
+
+    - username: `su`
+    - password: `Testing123`
+
+### 8. Stop MassProspecting Service
+
+```
+saas stop --config=./BlackOpsFile --node=master --root && \
+saas stop --config=./BlackOpsFile --node=slave --root && \
+saas stop --config=./BlackOpsFile --node=worker --root 
+```
+

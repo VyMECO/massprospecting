@@ -1,8 +1,8 @@
-# Running Workers On-Premise
+# Workers Tunneling
 
 While **master** and **slave** nodes require high uptime, worker nodes can be offline for a few hours without affecting overall service deliverability.
 
-Because of that, running workers on-premise is a good way to reduce infrastructure costs.
+Because of that, running workers on-premise is a good way to reduce infrastructure costs; while master and slave nodes are running on a more reliable infrastructure by a hosting company.
 
 The challenge is that home/office machines are usually behind a router and are not publicly reachable.
 
