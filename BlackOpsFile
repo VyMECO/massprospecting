@@ -123,7 +123,7 @@ BlackOps.set(
     # have SSL certificate issues. Simplify your life and use `http`.
     #
     repositories: [
-        './',
+        './blackops/ops',
     ],
 
     # Setup Contabo client.

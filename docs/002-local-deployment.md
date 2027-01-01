@@ -37,7 +37,7 @@ wget https://raw.githubusercontent.com/VyMECO/massprospecting/refs/heads/main/Bl
 
 ### 3. Clone the BlackOps Repository
 
-Some `.op` files are required to install **My.SaaS** using [BlackOps](https://github.com/VyMECO/blackops).
+Some `.op` files are required to install **MassProspecting** using [BlackOps](https://github.com/VyMECO/blackops).
 
 Clone the [BlackOps](https://github.com/VyMECO/blackops) repository instead of downloading each `.op` file one by one:
 
