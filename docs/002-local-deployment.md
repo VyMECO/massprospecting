@@ -6,7 +6,7 @@ Follow the steps below on a **fresh** installation of **Ubuntu 22.04**.
 
 - [1. Install the `saas` command](#1-install-the-saas-command)
 - [2. Download the `BlackOpsFile`](#2-download-the-blackopsfile)
-- [3. Download Required Operations](#3-download-required-operations)
+- [3. Clone the BlackOps Repository](#3-clone-the-blackops-repository)
 - [4. Setup the Environment Variable `MYSAAS_ROOT_PASSWORD`](#4-setup-the-environment-variable-mysaas_root_password)
 - [5. Install the Environment](#5-install-the-environment)
 - [6. Start My.SaaS Service](#6-start-massprospecting-service)
@@ -35,25 +35,25 @@ cd ~ && \
 wget https://raw.githubusercontent.com/VyMECO/massprospecting/refs/heads/main/BlackOpsFile
 ```
 
-### 3. Download Required Operations
+### 3. Clone the BlackOps Repository
 
 Some `.op` files are required to install **My.SaaS** using [BlackOps](https://github.com/VyMECO/blackops).
 
+Clone the [BlackOps](https://github.com/VyMECO/blackops) repository instead of downloading each `.op` file one by one:
+
 ```
 cd ~ && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/hostname.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.install.ubuntu_22_04.base.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.install.ubuntu_22_04.adspower.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.install.ubuntu_22_04.postgresql.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.install.ubuntu_22_04.service.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.deploy.base.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.start.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mysaas.stop.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/monitoring.install.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/monitoring-client.install.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mass.master.install.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mass.slave.install.op && \
-wget https://raw.githubusercontent.com/VyMECO/blackops/refs/heads/main/ops/mass.worker.install.op
+git clone https://github.com/VyMECO/blackops.git
+```
+
+Then point the `repositories` setting in your `BlackOpsFile` to the `ops` folder of the cloned repository:
+
+```
+BlackOps.set(
+    repositories: [
+        './blackops/ops',
+    ],
+)
 ```
 
 ### 4. Setup the Environment Variable `MYSAAS_ROOT_PASSWORD`
