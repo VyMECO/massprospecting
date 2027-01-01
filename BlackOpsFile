@@ -297,7 +297,7 @@ BlackOps.set(
         :tracking_domain_port => SMTP_TRACKING_DOMAIN_PORT,
 
         :logo_url => 'https://foo.com/mass.account/images/logo.png',
-        :signature_picture_url => 'https://raw.githubusercontent.com/connection-sphere/user-documentation/refs/heads/main/assets/leandro-sardi-rounded-corners.png',
+        :signature_picture_url => 'https://raw.githubusercontent.com/vymeco/user-documentation/refs/heads/main/assets/leandro-sardi-rounded-corners.png',
         :signature_name => 'Leandro D. Sardi',
         :signature_position => 'Founder & CEO',
     },
@@ -489,7 +489,7 @@ BlackOps.set(
         :mass_api_url => "http://#{DOMAIN}",
         :mass_api_port => MASTER_PORT,
                 
-        # Reference: https://github.com/connection-sphere/developer-documentation/issues/828
+        # Reference: https://github.com/vymeco/developer-documentation/issues/828
         :my_s3_api_key => MY_S3_API_KEY,
 
         # Vymeco/DropBox API (optional)
@@ -709,7 +709,7 @@ BlackOps.add_node({
             # self-monitoring of uptime and ssl - Not a good idea for monitoring the uptime
             name:               "#{key} Storage",
             protocol:           'https',
-            host:               "#{key.to_s}.connectionsphere.com",
+            host:               "#{key.to_s}.massprospecting.com",
             port:               443,
             path:               '/',
             check_ssl_expiry:   true,

@@ -9,7 +9,7 @@
 | extensions/mass.account/p/allocate.rb | Finds an available slave node and signs up a sub-account there.                                   |
 | ipn.rb                                | Part of the [my.saas i2p extension](https://github.com/leandrosardi/i2p), used for processing PayPal transactions. |
 | expire.rb                             | Removes credits from users who are no longer subscribed (part of the i2p extension).              |
-| baddebt.rb                            | Cancels subscriptions for users failing payment (details [here](https://github.com/ConnectionSphere-DEPRECATED/cs-issues/issues/69)). |
+| baddebt.rb                            | Cancels subscriptions for users failing payment (details [here](https://github.com/MassProspecting-DEPRECATED/cs-issues/issues/69)). |
 | movement.rb                           | Updates the snapshot table to show the net balance of accounts.                                   |
 
 ## 2. Slave Nodes

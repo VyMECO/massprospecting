@@ -111,7 +111,7 @@ touch .sandbox
 1. Visit [http://127.0.0.1:3000](http://127.0.0.1:3000).
 2. Access with default credentials:
 
-    - email: `su@connectionsphere.com` (the super-user `su` created by the migrations)
+    - email: `su@massprospecting.com` (the super-user `su` created by the migrations)
     - password: `Testing123`
 
 ### 8. Stop MassProspecting Service
