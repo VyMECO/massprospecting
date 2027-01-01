@@ -4,14 +4,19 @@ This guide installs the full local stack (master, slave, worker) on the same mac
 
 Follow the steps below on a **fresh** installation of **Ubuntu 22.04**.
 
+Before starting, make sure that:
+
+- you can run commands as `root` on your local computer (password-based SSH login enabled for `root`),
+- you have Git credentials (`GIT_USERNAME` and `GIT_PASSWORD`) with access to the MassProspecting repositories.
+
 - [1. Install the `saas` command](#1-install-the-saas-command)
 - [2. Download the `BlackOpsFile`](#2-download-the-blackopsfile)
 - [3. Clone the BlackOps Repository](#3-clone-the-blackops-repository)
 - [4. Setup the Environment Variable `MYSAAS_ROOT_PASSWORD`](#4-setup-the-environment-variable-mysaas_root_password)
 - [5. Install the Environment](#5-install-the-environment)
-- [6. Start My.SaaS Service](#6-start-massprospecting-service)
-- [7. Login to My.SaaS](#7-login-to-massprospecting)
-- [8. Stop My.SaaS Service](#8-stop-massprospecting-service)
+- [6. Start MassProspecting Service](#6-start-massprospecting-service)
+- [7. Login to MassProspecting](#7-login-to-massprospecting)
+- [8. Stop MassProspecting Service](#8-stop-massprospecting-service)
 
 
 ### 1. Install the `saas` command
@@ -35,6 +40,17 @@ cd ~ && \
 wget https://raw.githubusercontent.com/VyMECO/massprospecting/refs/heads/main/BlackOpsFile
 ```
 
+Then edit `~/BlackOpsFile` and replace the `<write-here>` values with your secrets. Optional integrations can be left empty, or configured by exporting the equivalent environment variables before running the deployment command, for example:
+
+```
+export GIT_USERNAME=<your git username>
+export GIT_PASSWORD=<your git password or personal access token>
+```
+
+By default, transactional emails point to a local dummy SMTP server (`smtp.localhost`), so the platform can boot without an SMTP provider. Configure `SMTP_*` variables (or edit the `BlackOpsFile`) to send real emails.
+
+To run RPA profiles on the worker node, set `ADSPOWER_API_KEY` to your AdsPower API key. If it is empty, the worker starts without AdsPower and skips RPA profile control.
+
 ### 3. Clone the BlackOps Repository
 
 Some `.op` files are required to install **MassProspecting** using [BlackOps](https://github.com/VyMECO/blackops).
@@ -46,12 +62,12 @@ cd ~ && \
 git clone https://github.com/VyMECO/blackops.git
 ```
 
-Then point the `repositories` setting in your `BlackOpsFile` to the `ops` folder of the cloned repository:
+The downloaded `BlackOpsFile` already points its `repositories` setting to the `ops` folder of the cloned repository:
 
 ```
 BlackOps.set(
     repositories: [
-        './blackops/ops',
+        File.expand_path('~/blackops/ops'),
     ],
 )
 ```
@@ -71,38 +87,38 @@ In a production environment, `master`, `slave` and `worker` are hosted in differ
 ```
 saas install --config=./BlackOpsFile --node=* --root && \
 saas deploy --config=./BlackOpsFile --node=* && \
-saas migrations --config=./BlackOpsFile --node=master && \
-saas migrations --config=./BlackOpsFile --node=slave
+saas migrations --config=./BlackOpsFile --node=localmaster && \
+saas migrations --config=./BlackOpsFile --node=localslave
 ```
 
 ### 6. Start MassProspecting Service
 
 ```
-saas start --config=./BlackOpsFile --node=master --root && \
-saas start --config=./BlackOpsFile --node=slave --root && \
-saas start --config=./BlackOpsFile --node=worker --root
+saas start --config=./BlackOpsFile --node=localmaster --root && \
+saas start --config=./BlackOpsFile --node=localslave --root && \
+saas start --config=./BlackOpsFile --node=localworker --root
 ```
 
 ### 7. Login to MassProspecting
 
-If you are running over local HTTP (`http://127.0.0.1:3000`) and login does not persist after redirect, enable sandbox mode in the project root:
+The deployment creates a `.sandbox` marker file in each code folder, so local HTTP (`http://127.0.0.1:3000`) login persists after redirects. If you need to enable sandbox mode manually in the master node:
 
 ```
-cd ~/code1/mass.master
+cd /home/mass/code1/master
 touch .sandbox
 ```
 
 1. Visit [http://127.0.0.1:3000](http://127.0.0.1:3000).
 2. Access with default credentials:
 
-    - username: `su`
+    - email: `su@connectionsphere.com` (the super-user `su` created by the migrations)
     - password: `Testing123`
 
 ### 8. Stop MassProspecting Service
 
 ```
-saas stop --config=./BlackOpsFile --node=master --root && \
-saas stop --config=./BlackOpsFile --node=slave --root && \
-saas stop --config=./BlackOpsFile --node=worker --root 
+saas stop --config=./BlackOpsFile --node=localmaster --root && \
+saas stop --config=./BlackOpsFile --node=localslave --root && \
+saas stop --config=./BlackOpsFile --node=localworker --root
 ```
 

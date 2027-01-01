@@ -60,58 +60,75 @@ POSTGRES_PORT = 5432
 
 # Git credentials.
 #
-# Git password is required for cloning/pulling souce code from your private repositories.
-# Typically you will store your propietary RPA profiles in private repositories. 
+# Git username and password (or personal access token) are required for
+# cloning/pulling source code from private repositories.
 #
-# Uncomment this piece of code if your operations require to download from a private repository.
+# You can export them as environment variables or replace the `<write-here>`
+# values directly in this file.
 #
-#GIT_USERNAME = '<write-here>'
-#GIT_PASSWORD = '<write-here>'
+GIT_USERNAME = ENV['GIT_USERNAME'] || '<write-here>'
+GIT_PASSWORD = ENV['GIT_PASSWORD'] || '<write-here>'
 
-# The following keys are about integrations between MassProspecting and 3rd-party serevices.
+# The following keys are about integrations between MassProspecting and 3rd-party services.
+# All of them are optional: leave them empty (or unset) if you don't use the integration.
+
+# AI node
+AI_API_URL = ENV['AI_API_URL'] || ''
 
 # TinyMCE
-# Uncomment this piece of code if you want to setup outreach messages with rich text format. 
-#
-#TINYMCE_API_KEY = '<write-here>'
+TINYMCE_API_KEY = ENV['TINYMCE_API_KEY'] || ''
 
 # AdsPower
-# Uncomment this piece of code if you want to run RPA profiles
-#
-#ADSPOWER_API_KEY = '<write-here>'
+ADSPOWER_API_KEY = ENV['ADSPOWER_API_KEY'] || ''
+
+# Vymeco/DropBox API
+VYMECO_API_KEY = ENV['VYMECO_API_KEY'] || ''
+DROPBOX_REFRESH_TOKEN = ENV['DROPBOX_REFRESH_TOKEN'] || ''
 
 # Postmark
-# Uncomment this piece of code if you want to white-label a subaccount and send transactional emails with a custom domain.
-#
-#POSTMARK_API_KEY = '<write-here>' # this is for setting up custom domains for "WhiteLabel" features.
+POSTMARK_API_KEY = ENV['POSTMARK_API_KEY'] || ''
 
-# AdsPower
-# Uncomment this piece of code if you want to store images from scraped sites, or allow users to download their data.
-#
-#MY_S3_API_KEY = "<write-here>" 
+# My.S3
+MY_S3_API_KEY = ENV['MY_S3_API_KEY'] || ''
 
 # Transactional email configuration
-# Uncomment this piece of code if you implement transactional emails.
-#
-#SMTP_USER = '<write-here>' # provided by PostMark - this is for sending transactional emails.
-#SMTP_PASSWORD = '<write-here>' # provided by PostMark - this is for sending transactional emails.
-#SMTP_URL = 'smtp.postmarkapp.com'
-#SMTP_PORT = 2525
-#SMTP_SENDER_EMAIL = '<write-here>'
-#SMTP_FROM_EMAIL = '<write-here>'
-#SMTP_FROM_NAME = '<write-here>'
-#SMTP_TRACKING_DOMAIN_PROTOCOL = 'https'
-#SMTP_TRACKING_DOMAIN_PORT = 443
+SMTP_USER = ENV['SMTP_USER'] || 'local'
+SMTP_PASSWORD = ENV['SMTP_PASSWORD'] || 'local'
+SMTP_URL = ENV['SMTP_URL'] || 'smtp.localhost'
+SMTP_PORT = ENV['SMTP_PORT'] || 25
+SMTP_SENDER_EMAIL = ENV['SMTP_SENDER_EMAIL'] || 'noreply@localhost.local'
+SMTP_FROM_EMAIL = ENV['SMTP_FROM_EMAIL'] || 'noreply@localhost.local'
+SMTP_FROM_NAME = ENV['SMTP_FROM_NAME'] || 'MassProspecting Local'
+SMTP_TRACKING_DOMAIN_PROTOCOL = ENV['SMTP_TRACKING_DOMAIN_PROTOCOL'] || 'https'
+SMTP_TRACKING_DOMAIN_PORT = ENV['SMTP_TRACKING_DOMAIN_PORT'] || 443
 
-# Setup Contabo credentials for merging Contabo infrastrucutre with nodes defined here.
-# Automated nodes allocation and monitoring is not available yet
-# 
-# Uncomment this piece of code if you want to add monitoring features, or automatically allocate/release nodes.
+# Deprecated AWS/S3 configuration
+AWS_S3_REGION = ENV['AWS_S3_REGION'] || ''
+AWS_S3_ACCESS_KEY_ID = ENV['AWS_S3_ACCESS_KEY_ID'] || ''
+AWS_S3_SECRET_ACCESS_KEY = ENV['AWS_S3_SECRET_ACCESS_KEY'] || ''
+AWS_S3_BUCKET_NAME = ENV['AWS_S3_BUCKET_NAME'] || ''
+
+# Proxy-Cheap
+PROXYCHEAP_API_KEY = ENV['PROXYCHEAP_API_KEY'] || ''
+PROXYCHEAP_SECRET = ENV['PROXYCHEAP_SECRET'] || ''
+
+# ElevenLabs / PostPilot
+ELEVENLABS_API_KEY = ENV['ELEVENLABS_API_KEY'] || ''
+POSTPILOT_OPENAI_APIKEY = ENV['POSTPILOT_OPENAI_APIKEY'] || ''
+POSTPILOT_OPENAI_MODEL = ENV['POSTPILOT_OPENAI_MODEL'] || ''
+
+# PayPal / I2P
+PAYPAL_IPN_LISTENER = ENV['PAYPAL_IPN_LISTENER'] || ''
+PAYPAL_BUSINESS_EMAIL = ENV['PAYPAL_BUSINESS_EMAIL'] || ''
+PAYPAL_ORDERS_URL = ENV['PAYPAL_ORDERS_URL'] || ''
+
+# Setup Contabo credentials for merging Contabo infrastructure with nodes defined here.
+# Automated nodes allocation and monitoring is not available yet.
 #
-#CONTABO_CLIENT_ID = "<write-here>"
-#CONTABO_SECRET = "<write-here>"
-#CONTABO_API_USER = "<write-here>"
-#CONTABO_API_PASSWORD = "<write-here>"
+CONTABO_CLIENT_ID = ENV['CONTABO_CLIENT_ID'] || ''
+CONTABO_SECRET = ENV['CONTABO_SECRET'] || ''
+CONTABO_API_USER = ENV['CONTABO_API_USER'] || ''
+CONTABO_API_PASSWORD = ENV['CONTABO_API_PASSWORD'] || ''
 
 # BlackOps Configurations
 #
@@ -123,17 +140,18 @@ BlackOps.set(
     # have SSL certificate issues. Simplify your life and use `http`.
     #
     repositories: [
-        './blackops/ops',
+        File.expand_path('~/blackops/ops'),
     ],
 
-    # Setup Contabo client.
-    # Automated nodes allocation is not available yet
-    contabo: ContaboClient.new(
-        client_id: CONTABO_CLIENT_ID,
-        client_secret: CONTABO_SECRET,
-        api_user: CONTABO_API_USER,
-        api_password: CONTABO_API_PASSWORD
-    ),
+    # Setup Contabo client (optional).
+    # Automated nodes allocation is not available yet.
+    #
+    # contabo: ContaboClient.new(
+    #     client_id: CONTABO_CLIENT_ID,
+    #     client_secret: CONTABO_SECRET,
+    #     api_user: CONTABO_API_USER,
+    #     api_password: CONTABO_API_PASSWORD
+    # ),
 )
 
 # re-usabe templates for node-descriptors
@@ -222,6 +240,12 @@ BlackOps.set(
         :adspower_api_key => ADSPOWER_API_KEY,
     },
 
+    # Proxy-Cheap credentials (optional)
+    :proxycheap => {
+        :proxycheap_api_key => PROXYCHEAP_API_KEY,
+        :proxycheap_secret => PROXYCHEAP_SECRET,
+    },
+
     # nodes are hosted by Contabo
     :contabo => {
         :contabo_client_id     => CONTABO_CLIENT_ID,
@@ -286,17 +310,37 @@ BlackOps.set(
 
         :my_s3_api_key => MY_S3_API_KEY,
 
+        # Vymeco/DropBox API (optional)
+        :vymeco_api_key => VYMECO_API_KEY,
+        :dropbox_refresh_token => DROPBOX_REFRESH_TOKEN,
+
         # Used to sign and encrypt session cookies for security. This should be a long,
         # random, and unique string. In production, do NOT hardcode this — Setup it in
         # your BlackOpsFile.
         :session_secret => SESSION_SECRET,
-=begin
-        # openai connection
-        :linkedin_feed_signals__openai_apikey => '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',
-=end
+
+        # DEPRECATED - OpenAI connection
+        :linkedin_feed_signals__openai_apikey => '',
+
+        # DEPRECATED - AWS/S3 configuration
+        :aws_s3_region => AWS_S3_REGION,
+        :aws_s3_access_key_id => AWS_S3_ACCESS_KEY_ID,
+        :aws_s3_secret_access_key => AWS_S3_SECRET_ACCESS_KEY,
+        :aws_s3_bucket_name => AWS_S3_BUCKET_NAME,
+
+        # ElevenLabs / PostPilot (optional)
+        :elevenlabs_api_key => ELEVENLABS_API_KEY,
+        :postpilot_openai_apikey => POSTPILOT_OPENAI_APIKEY,
+        :postpilot_openai_model => POSTPILOT_OPENAI_MODEL,
+
+        # PayPal / I2P (optional)
+        :paypal_ipn_listener => PAYPAL_IPN_LISTENER,
+        :paypal_business_email => PAYPAL_BUSINESS_EMAIL,
+        :paypal_orders_url => PAYPAL_ORDERS_URL,
+
         # name of database to connect
         :postgres_database => 'mass.master',
-=begin
+
         # list of slave nodes for resources allocation
         :slaves => [{
           :plan => "free",
@@ -311,7 +355,7 @@ BlackOps.set(
           :max_rpa => 3,
           :max_api_mta => 10,
         }],
-=end
+
         :cpu_threshold => 50,
         :ram_threshold => 50,
         :disk_threshold => 50,
@@ -341,6 +385,9 @@ BlackOps.set(
 
         :migration_folders => [
             "/home/#{SSH_USERNAME}/code1/master/sql",
+            "/home/#{SSH_USERNAME}/code1/master/extensions/content/sql",
+            "/home/#{SSH_USERNAME}/code1/master/extensions/dropbox-token-helper/sql",
+            "/home/#{SSH_USERNAME}/code1/master/extensions/i2p/sql",
             "/home/#{SSH_USERNAME}/code1/master/extensions/monitoring/sql",
             "/home/#{SSH_USERNAME}/code1/master/extensions/mass.commons/sql",
             "/home/#{SSH_USERNAME}/code1/master/extensions/mass.account/sql",
@@ -366,6 +413,16 @@ BlackOps.set(
         :code_folder => 'slave', # folder inside /home/$$ssh_username/code1
 
         :my_s3_api_key => MY_S3_API_KEY,
+
+        # Vymeco/DropBox API (optional)
+        :vymeco_api_key => VYMECO_API_KEY,
+        :dropbox_refresh_token => DROPBOX_REFRESH_TOKEN,
+
+        # DEPRECATED - AWS/S3 configuration
+        :aws_s3_region => AWS_S3_REGION,
+        :aws_s3_access_key_id => AWS_S3_ACCESS_KEY_ID,
+        :aws_s3_secret_access_key => AWS_S3_SECRET_ACCESS_KEY,
+        :aws_s3_bucket_name => AWS_S3_BUCKET_NAME,
 
         # Used to sign and encrypt session cookies for security. This should be a long,
         # random, and unique string. In production, do NOT hardcode this — Setup it in
@@ -407,7 +464,6 @@ BlackOps.set(
 
         :migration_folders => [
             "/home/#{SSH_USERNAME}/code1/slave/sql",
-            "/home/#{SSH_USERNAME}/code1/slave/extensions/dropbox-token-helper/sql",
             "/home/#{SSH_USERNAME}/code1/slave/extensions/mass.commons/sql",
             "/home/#{SSH_USERNAME}/code1/slave/extensions/mass.subaccount/sql",
         ],
@@ -435,6 +491,16 @@ BlackOps.set(
                 
         # Reference: https://github.com/connection-sphere/developer-documentation/issues/828
         :my_s3_api_key => MY_S3_API_KEY,
+
+        # Vymeco/DropBox API (optional)
+        :vymeco_api_key => VYMECO_API_KEY,
+        :dropbox_refresh_token => DROPBOX_REFRESH_TOKEN,
+
+        # DEPRECATED - AWS/S3 configuration
+        :aws_s3_region => AWS_S3_REGION,
+        :aws_s3_access_key_id => AWS_S3_ACCESS_KEY_ID,
+        :aws_s3_secret_access_key => AWS_S3_SECRET_ACCESS_KEY,
+        :aws_s3_bucket_name => AWS_S3_BUCKET_NAME,
 
         :cpu_threshold => 80,
         :ram_threshold => 80,
