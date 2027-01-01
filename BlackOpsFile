@@ -1,0 +1,558 @@
+# Edit all the `<write-here>` tags with your secrets.
+# 
+# Keep this file safe and private into a private 
+# repository.
+
+# This `BlackOpsFile` is an example for installing
+# all MassProspecting components (master, slave, 
+# worker) into your local computer.
+#
+
+# API key of My.SaaS super-user
+#
+# This is the key for communication between master-node and slave-nodes, 
+# and communication between slave-node and worker-nodes.
+#
+# IMPORTANT: Replace this value by a new and unique key.
+# 
+SU_API_KEY = '4db9d88c-dee9-4b5a-8d36-134d38e9f763'
+
+# Used to sign and encrypt session cookies for security. This should be a long,
+# random, and unique string. In production, do NOT hardcode this — Setup it in
+# your BlackOpsFile.
+#
+# IMPORTANT: Replace this value by a new and unique key.
+#
+SESSION_SECRET = '000b6013-bbc9-412a-816c-c3eea0c0c68a'
+
+# LOCAL_IP
+# 
+# Setup the IP of node where you want to install the dev environment.
+#
+# Since BlackOps connect such a node via SSH, you can define the IP
+# of a remote computer here.
+#
+DOMAIN = 'localhost'
+LOCAL_IP = '127.0.0.1'
+MASTER_PORT = 3000 # port assignad to master node website  
+SLAVE_PORT = 3001 # port assigned to slave node website
+
+# SSH credentials.
+# Write the password for the new Linux user that will run your server.
+SSH_USERNAME = 'mass'
+SSH_PASSWORD = 'mass'
+SSH_PORT = 22
+SSH_ROOT_PASSWORD = ENV['MYSAAS_ROOT_PASSWORD']
+
+# Write the password for the postgres user of your postgresql
+# It will be configured at the installation time.
+POSTGRES_PASSWORD = 'mass'
+POSTGRES_PORT = 5432
+
+# Git credentials.
+#
+# Git password is required for cloning/pulling souce code from your private repositories.
+# Typically you will store your propietary RPA profiles in private repositories. 
+#
+# Uncomment this piece of code if your operations require to download from a private repository.
+#
+#GIT_USERNAME = '<write-here>'
+#GIT_PASSWORD = '<write-here>'
+
+# The following keys are about integrations between MassProspecting and 3rd-party serevices.
+
+# TinyMCE
+# Uncomment this piece of code if you want to setup outreach messages with rich text format. 
+#
+#TINYMCE_API_KEY = '<write-here>'
+
+# AdsPower
+# Uncomment this piece of code if you want to run RPA profiles
+#
+#ADSPOWER_API_KEY = '<write-here>'
+
+# Postmark
+# Uncomment this piece of code if you want to white-label a subaccount and send transactional emails with a custom domain.
+#
+#POSTMARK_API_KEY = '<write-here>' # this is for setting up custom domains for "WhiteLabel" features.
+
+# AdsPower
+# Uncomment this piece of code if you want to store images from scraped sites, or allow users to download their data.
+#
+#MY_S3_API_KEY = "<write-here>" 
+
+# Transactional email configuration
+SMTP_USER = '<write-here>' # provided by PostMark - this is for sending transactional emails.
+SMTP_PASSWORD = '<write-here>' # provided by PostMark - this is for sending transactional emails.
+SMTP_URL = 'smtp.postmarkapp.com'
+SMTP_PORT = 2525
+SMTP_SENDER_EMAIL = '<write-here>'
+SMTP_FROM_EMAIL = '<write-here>'
+SMTP_FROM_NAME = '<write-here>'
+SMTP_TRACKING_DOMAIN_PROTOCOL = 'https'
+SMTP_TRACKING_DOMAIN_PORT = 443
+
+# Setup Contabo credentials for merging Contabo infrastrucutre with nodes defined here.
+# Automated nodes allocation and monitoring is not available yet
+CONTABO_CLIENT_ID = "<write-here>"
+CONTABO_SECRET = "<write-here>"
+CONTABO_API_USER = "<write-here>"
+CONTABO_API_PASSWORD = "<write-here>"
+
+# BlackOps Configurations
+#
+BlackOps.set(
+    # Define one or more locations to find the `.op` files.
+    # Locations may be paths in your local disk or URLs.
+    #
+    # Don't use `https` for remote paths (URLs) because it 
+    # have SSL certificate issues. Simplify your life and use `http`.
+    #
+    repositories: [
+        './',
+    ],
+
+    # Setup Contabo client.
+    # Automated nodes allocation is not available yet
+    contabo: ContaboClient.new(
+        client_id: CONTABO_CLIENT_ID,
+        client_secret: CONTABO_SECRET,
+        api_user: CONTABO_API_USER,
+        api_password: CONTABO_API_PASSWORD
+    ),
+)
+
+# re-usabe templates for node-descriptors
+#
+@t = {
+    # standard monitoring configuration
+    :monitoring => {
+        :monitoring_saas_url => "http://#{LOCAL_IP}",
+        :monitoring_saas_port => MASTER_PORT,
+        :monitoring_saas_su_api_key => SU_API_KEY,
+        # custom monitoring parameter - logfiles
+        :monitoring_logfiles => [
+            {
+                name:       'postgresql',
+                path:       '/var/log/postgresql/postgresql-14-main.log',
+                pattern:    /ERROR|FATAL|PANIC|WARNING/i,
+                tail_lines: 100
+            }, {
+                name:       'system',
+                path:       '/var/log/syslog',
+                pattern:    /error/i,
+                tail_lines: 50
+            }
+            # add more as needed
+        ],
+        # custom monitoring parameter - services
+        :monitoring_services => [
+            {
+                name:          'postgresql',
+                systemd_unit:  'postgresql.service'
+            },
+            # add more services/daemons here
+        ],
+    },
+
+    # ssh credentials to production nodes.
+    :ssh => {
+        # SSH credentials.
+        #
+        # It is a good practice to define one different password at each node.
+        #
+        # - ssh_password: string with a valid Linux password.
+        # - ssh_root_password: string with a valid Linux password.
+        #
+        # Root password is required to install the environment at the first time.
+        #
+        # In a local environment, the master, slave and worker; all
+        # use the same domain, ssh-password and postgres-password.
+        #
+        # Mandatory. The 4 keys below are mandatory.
+        #
+        # Allowed values:
+        # - ssh_username: string with a valid Linus user name,
+        # - ssh_port: integer with a valid port number
+        #
+        :ssh_username => SSH_USERNAME,
+        :ssh_password => SSH_PASSWORD,
+        :ssh_port => SSH_PORT,
+        :ssh_root_password => SSH_ROOT_PASSWORD,
+    },
+
+    # PostgreSQL credentials.
+    :postgres => {
+        :postgres_port => POSTGRES_PORT,
+        :postgres_username => SSH_USERNAME,
+
+        # It is a good practice to define one different password at each node.
+        #
+        # NOTE: In a local environment, the master, slave and worker
+        # share same domain, ssh password and postgres password.
+        #
+        :postgres_password => POSTGRES_PASSWORD,
+    },
+
+    # git credentials
+    :git => {
+        # Don't submit/store this secret into any node.
+        # Use when running operations from your local computer only.
+        #
+        :git_username => GIT_USERNAME,
+        :git_password => GIT_PASSWORD,
+    },
+
+    # AdsPower is required for running RPA profiles.
+    :adspower => {
+        :adspower_api_key => ADSPOWER_API_KEY,
+    },
+
+    # nodes are hosted by Contabo
+    :contabo => {
+        :contabo_client_id     => CONTABO_CLIENT_ID,
+        :contabo_client_secret => CONTABO_SECRET,
+        :contabo_api_user      => CONTABO_API_USER,
+        :contabo_api_password  => CONTABO_API_PASSWORD,
+    },
+
+    # credentials of other commons
+    #
+    # IMPORTANT: Don't submit/store this secret into any node.
+    # Use when running operations from your local computer only.
+    #
+    :commons => {
+        :su_api_key => SU_API_KEY,
+        :tinymce_api_key => TINYMCE_API_KEY,
+        :adspower_api_key => ADSPOWER_API_KEY,
+
+        # this is for setting up custom domains for "WhiteLabel" features.
+        :postmark_api_key => POSTMARK_API_KEY,
+
+        # this is for sending transactional emails
+        :smtp_user => SMTP_USER,
+        :smtp_password => SMTP_PASSWORD,
+
+        # NOTE: In a local environment, the master, slave and worker
+        # share same domain, ssh password and postgres password.
+        #
+        # domain
+        :domain => DOMAIN,
+    },
+
+    # MassProspecting API client
+    :mass => {
+        mass_api_key: SU_API_KEY,
+        mass_subaccount: 'My.First.Subaccount'
+    },
+
+    # transactional emails
+    :emails => {
+        :smtp_url => SMTP_URL,
+        :smtp_port => SMTP_PORT,
+        :sender_email => SMTP_SENDER_EMAIL,
+        :from_email => SMTP_FROM_EMAIL,
+        :from_name => SMTP_FROM_NAME,
+
+        :tracking_domain_protocol => SMTP_TRACKING_DOMAIN_PROTOCOL,
+        :tracking_domain_tld => DOMAIN,
+        :tracking_domain_port => SMTP_TRACKING_DOMAIN_PORT,
+
+        :logo_url => 'https://foo.com/mass.account/images/logo.png',
+        :signature_picture_url => 'https://raw.githubusercontent.com/connection-sphere/user-documentation/refs/heads/main/assets/leandro-sardi-rounded-corners.png',
+        :signature_name => 'Leandro D. Sardi',
+        :signature_position => 'Founder & CEO',
+    },
+
+    # master node parameters
+    :master => {
+        :git_repository => 'vymeco/my.saas',
+        :git_branch => 'main',
+        :code_folder => 'master', # folder inside /home/$$ssh_username/code1
+
+        :my_s3_api_key => MY_S3_API_KEY,
+
+        # Used to sign and encrypt session cookies for security. This should be a long,
+        # random, and unique string. In production, do NOT hardcode this — Setup it in
+        # your BlackOpsFile.
+        :session_secret => SESSION_SECRET,
+=begin
+        # openai connection
+        :linkedin_feed_signals__openai_apikey => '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',
+=end
+        # name of database to connect
+        :postgres_database => 'mass.master',
+=begin
+        # list of slave nodes for resources allocation
+        :slaves => [{
+          :plan => "free",
+          :su_api_key => SU_API_KEY,
+          :url_port => "127.0.0.1:3001",
+          :max_accounts => 20,
+        }],
+
+        # list of worker nodes for resources allocation
+        :workers => [{
+          :name => 'dev1',
+          :max_rpa => 3,
+          :max_api_mta => 10,
+        }],
+=end
+        :cpu_threshold => 50,
+        :ram_threshold => 50,
+        :disk_threshold => 50,
+
+        :procs => [
+            'ruby ./extensions/mass.account/p/allocate.rb',
+            'ruby ./extensions/mass.account/p/orders.rb',
+            'puma',
+        ],
+
+        :install_ops => [
+            #'hostname.op', # deprecated: don't change hostname of my local computer.
+            'mysaas.install.ubuntu_22_04.base.op',
+#            'mysaas.install.ubuntu_22_04.nginx.op', #==> nginx installation is not required in local environment
+            'mysaas.install.ubuntu_22_04.postgresql.op',
+            'monitoring.install',
+            'mass.master.install',
+            'monitoring-client.install.op',
+        ],
+
+        :deploy_ops => [
+            'mass.master.deploy.op',
+            'developers-environment.op',
+            'sandbox.op',
+            'monitoring-client.deploy.op', 
+        ],
+
+        :migration_folders => [
+            "/home/#{SSH_USERNAME}/code1/master/sql",
+            "/home/#{SSH_USERNAME}/code1/master/extensions/monitoring/sql",
+            "/home/#{SSH_USERNAME}/code1/master/extensions/mass.commons/sql",
+            "/home/#{SSH_USERNAME}/code1/master/extensions/mass.account/sql",
+        ],
+
+        :start_ops => [
+            'mass.master.start.op',
+            'monitoring.start.op',
+            'monitoring-client.start.op',
+        ],
+
+        :stop_ops => [
+            'mass.master.stop.op',
+            'monitoring.stop.op',
+            'monitoring-client.stop.op',
+        ],
+    },
+
+    # slave node parameters
+    :slave => {
+        :git_repository => 'vymeco/my.saas',
+        :git_branch => 'main',
+        :code_folder => 'slave', # folder inside /home/$$ssh_username/code1
+
+        :my_s3_api_key => MY_S3_API_KEY,
+
+        # Used to sign and encrypt session cookies for security. This should be a long,
+        # random, and unique string. In production, do NOT hardcode this — Setup it in
+        # your BlackOpsFile.
+        :session_secret => SESSION_SECRET,
+
+        :postgres_database => 'mass.slave',
+
+        :cpu_threshold => 50,
+        :ram_threshold => 50,
+        :disk_threshold => 50,
+
+        :master_domain => DOMAIN,
+
+        :procs => [
+            'ruby ./extensions/mass.subaccount/p/export.rb',
+            'ruby ./extensions/mass.subaccount/p/ingest.rb',
+            'ruby ./extensions/mass.subaccount/p/import.rb',
+            'ruby ./extensions/mass.subaccount/p/plan.rb',
+            'ruby ./extensions/mass.subaccount/p/rule.rb',
+            'ruby ./extensions/mass.subaccount/p/timeline.rb',
+            'puma',
+        ],
+
+        :install_ops => [
+            #'hostname.op', # deprecated: don't change hostname of my local computer.
+            'mysaas.install.ubuntu_22_04.base.op',
+#            'mysaas.install.ubuntu_22_04.nginx.op', #==> nginx installation is not required in local environment
+            'mysaas.install.ubuntu_22_04.postgresql.op',
+            'mass.slave.install',
+            'monitoring-client.install.op',
+        ],
+
+        :deploy_ops => [
+            'mass.slave.deploy.op',
+            'sandbox.op',
+            'monitoring-client.deploy.op', 
+        ],
+
+        :migration_folders => [
+            "/home/#{SSH_USERNAME}/code1/slave/sql",
+            "/home/#{SSH_USERNAME}/code1/slave/extensions/dropbox-token-helper/sql",
+            "/home/#{SSH_USERNAME}/code1/slave/extensions/mass.commons/sql",
+            "/home/#{SSH_USERNAME}/code1/slave/extensions/mass.subaccount/sql",
+        ],
+
+        :start_ops => [
+            'mass.slave.start.op',
+            'monitoring-client.start.op',
+        ],
+
+        :stop_ops => [
+            'mass.slave.stop.op',
+            'monitoring-client.stop.op',
+        ],
+    },
+
+    # worker node parameters
+    :worker => {
+        :git_repository => 'vymeco/mass.sdk',
+        :git_branch => 'main',
+        :code_folder => 'mass.sdk', # folder inside /home/$$ssh_username/code1
+
+        :mass_api_key => SU_API_KEY,
+        :mass_api_url => "http://#{DOMAIN}",
+        :mass_api_port => MASTER_PORT,
+                
+        # Reference: https://github.com/connection-sphere/developer-documentation/issues/828
+        :my_s3_api_key => MY_S3_API_KEY,
+
+        :cpu_threshold => 80,
+        :ram_threshold => 80,
+        :disk_threshold => 50,
+
+        :procs => [
+            #'ruby ./p/launch1.rb',
+            'ruby ./p/launch2.rb',
+        ],
+
+        :install_ops => [
+            #'hostname.op', # deprecated: don't change hostname of my local computer.
+            'mysaas.install.ubuntu_22_04.base.op',
+            'mysaas.install.ubuntu_22_04.adspower.op',
+            'mass.worker.install',
+            'monitoring-client.install.op',
+        ],
+
+        :deploy_ops => [
+            'mass.worker.deploy.op',
+            'sandbox.op',
+            'monitoring-client.deploy.op', 
+        ],
+
+        :start_ops => [
+            'mass.worker.start.op',
+            'monitoring-client.start.op',
+        ],
+
+        :stop_ops => [
+            'mass.worker.stop.op',
+            'monitoring-client.stop.op',
+        ],
+    },
+}
+
+BlackOps.add_node({
+    :name => 'localmaster',
+    :ip => LOCAL_IP,
+    :port => MASTER_PORT,
+    # AI service
+    :ai_api_key => AI_API_KEY,    
+    :ai_api_url => AI_API_URL,        
+    # monitoring micro-service name
+    :monitoring_micro_service_name => 'master',
+    # monitoring micro-service slots
+    :monitoring_micro_service_slots => 1,
+    # monitoring websites
+    :monitoring_websites => [{
+        # master node
+        name:               'localmaster',
+        protocol:           'http',
+        host:               '127.0.0.1',
+        port:               3000,
+        path:               '/landing',
+        check_ssl_expiry:   false,
+        response_threshold: 3000, 
+    }],
+    # monitoring SSL certificates
+    :monitoring_ssl_rules => {
+        critical: 1,   # less than 1 day
+        warning:  7,   # less than 7 days
+        notice:   30   # less than 30 days
+    },
+}.merge(
+    @t[:ssh],
+    @t[:postgres],
+    @t[:git],
+    @t[:proxycheap],
+    @t[:adspower],
+    @t[:contabo],
+    @t[:commons],
+    @t[:mass],
+    @t[:emails],
+    @t[:master],
+    @t[:monitoring],
+))
+
+BlackOps.add_node({
+    :name => 'localslave',
+    :ip => LOCAL_IP,
+    :port => SLAVE_PORT,
+    # AI service
+    :ai_api_key => AI_API_KEY,    
+    :ai_api_url => AI_API_URL,        
+    # monitoring micro-service name
+    :monitoring_micro_service_name => 'slave',
+    # monitoring micro-service slots
+    :monitoring_micro_service_slots => 3, 
+    # monitoring websites
+    :monitoring_websites => [{
+        # master node
+        name:               'localslave',
+        protocol:           'http',
+        host:               '127.0.0.1',
+        port:               3000,
+        path:               '/landing',
+        check_ssl_expiry:   false,
+        response_threshold: 3000, 
+    }],
+    # monitoring SSL certificates
+    :monitoring_ssl_rules => {
+        critical: 1,   # less than 1 day
+        warning:  7,   # less than 7 days
+        notice:   30   # less than 30 days
+    },
+}.merge(
+    @t[:ssh],
+    @t[:postgres],
+    @t[:git],
+    @t[:adspower],
+    @t[:commons],
+    @t[:emails],
+    @t[:slave],
+    @t[:monitoring],
+))
+
+BlackOps.add_node({
+    :name => 'localworker',
+    :ip => LOCAL_IP,
+    # monitoring websites
+    :monitoring_websites => [],
+    :monitoring_ssl_rules => {},
+    # monitoring micro-service name
+    :monitoring_micro_service_name => 'worker',
+    # monitoring micro-service slots
+    :monitoring_micro_service_slots => 30, # 1 RPA = 5 slots, 1 MTA = 1 slot, 1 API = 1 slot
+}.merge(
+    @t[:ssh],
+    @t[:git],
+    @t[:adspower],
+    @t[:commons],
+    @t[:worker],
+    @t[:monitoring],
+))

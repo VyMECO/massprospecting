@@ -15,21 +15,17 @@ The picture below shows the stack running on each one of them, and the communica
 The **master node** is the main server where users sign up, log in, and access the platform. There is only one master node running at any time. The master node performs several key functions:
 
 - Hosts user accounts for the platform.
-- Manages the marketplace for available profiles.
-- Controls sub-accounts on **slave servers** (explained below).
-- Handles invoicing and payment processing.
 - Manages security, including login, logout, password reset, and recovery.
+- Manages **sub-accounts** hosted on **slave servers** (explained below).
+- Manages the **profiles** and allocate each one to one specific **sub-account**. 
 
-The master node runs a [my.saas](https://github.com/leandrosardi/my.saas) platform with the following extensions:
+The profiles are social accounts, email accounts, or any kind 3rd-party service that you may want to connect for your workflow.
 
-- [mass.commons](https://github.com/vymeco/mass.commons) _(private access)_
-- [mass.account](https://github.com/vymeco/mass.account) _(private access)_
-- [i2p](https://github.com/leandrosardi/i2p) (invoicing & payments processing)
-- [content](https://github.com/leandrosardi/content) (a CMS)
-- [monitoring](https://github.com/leandrosardi/monitoring)
-- [dropbox-token-helper](https://github.com/leandrosardi/dropbox-token-helper)
+The master node runs a [my.saas](https://github.com/vymeco/my.saas) platform with the following extensions:
 
-The master node's `my.saas` platform uses a `config.rb` configuration file and runs its own local PostgreSQL database.
+- [mass.commons](https://github.com/vymeco/mass.commons)
+- [mass.account](https://github.com/vymeco/mass.account)
+- [monitoring](https://github.com/vymeco/monitoring)
 
 Users can create **sub-accounts** that are hosted on **slave nodes**.
 
@@ -42,18 +38,21 @@ The **slave nodes** are servers where sub-accounts are hosted. There can be one 
 
 Sub-accounts allow custom domains with the user's brand, and users can grant access to their clients.
 
-The slave nodes also run a [my.saas](https://github.com/leandrosardi/my.saas) platform with the following extensions:
+The slave nodes also run a [my.saas](https://github.com/vymeco/my.saas) platform with the following extensions:
 
 - [mass.commons](https://github.com/vymeco/mass.commons)
 - [mass.subaccount](https://github.com/vymeco/mass.subaccount)
 
-Each slave node has its own `config.rb` file and runs a local PostgreSQL database. Communication between the **master** and **slave** nodes is done via APIs.
+Communication between the **master** and **slave** nodes is done via APIs.
 
 ## 3. Worker Nodes
 
 The **worker nodes** handle tasks for each profile assigned to them, such as:
 
-- Managing **LinkedIn** and **Facebook** profiles.
+- Scraping the web,
+- Sending **LinkedIn** or **Facebook** messages,
 - Running **email verification** or **MTA outreach** processes.
 
-Profiles are executed by the [mass.sdk](https://github.com/vymeco/mass.sdk). Communication between the mass.sdk and slave nodes is done via APIs.
+Profiles are executed by the [mass.sdk](https://github.com/vymeco/mass.sdk). 
+
+Communication between the mass.sdk and slave nodes is done via APIs.

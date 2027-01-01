@@ -2,7 +2,7 @@
 
 ### TL;DR
 
-An AI workflow automation platform to build **scraping** and **outreach systems**.
+An AI-workflow automation platform to build **scraping** and **outreach systems**.
 
 ### What is MassProspecting?
 
@@ -10,10 +10,18 @@ MassProspecting is a powerful workflow automation platform that combines API int
 
 Unlike traditional platforms such as n8n —which require external services or custom scripts to handle browser automation— MassProspecting combines API integrations and built-in browser-based automation (RPA) in a single platform, allowing you to automate websites and web applications even when no API is available.
 
+### Dependencies
+
+Since MassProspecting is a **My.SaaS**-based platform, you may want to read the [My.SaaS documentation](https://github.com/vymeco/my.saas) before continue.
+
+Deployment of MassProspecting (even if it is a local-deployment or on-premise) is managed by **BlackOps**, so you may want to read the [BlackOps documentation](https://github.com/vymeco/blackops).
+
+To save costs on AWS/S3 or similar services, we have developed our own **My.S3**, so you may want to read the [My.S3 documentation](https://github.com/VyMECO/my.s3).
+
 ### Installation
 
 - [MassProspecting Architecture](../main/docs/001-massprospecting-architecture.md)
-- [Installation on Local Environment](../main/docs/002-installation-on-local-environment.md)
+- [Local Deployment](../main/docs/002-local-deployment.md)
 - [Running on Local Environment](../main/docs/003-running-on-local-environment.md)
 - [List of Processes](../main/docs/004-list-of-processes.md)
 - [Installation on Production Environment](../main/docs/005-installation-on-production-environment.md)

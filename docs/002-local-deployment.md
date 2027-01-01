@@ -1,11 +1,11 @@
-# Installation On Local Environment
+# Local Deployment
 
 This guide installs the full local stack (master, slave, worker) on the same machine using your `BlackOpsFile`.
 
 ## Prerequisites
 
 1. You have the repositories under `~/code1`.
-2. The `saas` CLI is available in your shell.
+2. The `saas` command is available in your shell (refer to the [BlackOps documentation](https://github.com/vymeco/blackops)).
 3. The file `~/code1/secret/local-ubuntu-22.04/BlackOpsFile` exists and defines:
 	- `localmaster`
 	- `localslave`
