@@ -17,6 +17,14 @@
 # 
 SU_API_KEY = '4db9d88c-dee9-4b5a-8d36-134d38e9f763'
 
+# API key of AI node
+#
+# This is the key for communication between slave-nodes and ai-nodes. 
+#
+# IMPORTANT: Replace this value by a new and unique key.
+# 
+AI_API_KEY = '4db9d88c-dee9-4b5a-8d36-134d38e9f763'
+
 # Used to sign and encrypt session cookies for security. This should be a long,
 # random, and unique string. In production, do NOT hardcode this — Setup it in
 # your BlackOpsFile.
@@ -36,6 +44,7 @@ DOMAIN = 'localhost'
 LOCAL_IP = '127.0.0.1'
 MASTER_PORT = 3000 # port assignad to master node website  
 SLAVE_PORT = 3001 # port assigned to slave node website
+MY_S3_PORT = 3002 # port assigned to storage node
 
 # SSH credentials.
 # Write the password for the new Linux user that will run your server.
@@ -561,3 +570,197 @@ BlackOps.add_node({
     @t[:worker],
     @t[:monitoring],
 ))
+
+=begin
+# storage nodes
+#
+#
+{
+    strg01: LOCAL_IP,
+}.map { |key, value|
+    BlackOps.add_node({
+        :name => key.to_s,
+        :ip => value.to_s,
+        :domain => DOMAIN,
+        # ssh passwords
+        :ssh_password => SSH_PASSWORD,
+        :ssh_root_password => SSH_ROOT_PASSWORD,
+
+        :git_repository => 'vymeco/my.s3',
+        :git_branch => 'main',
+        :code_folder => 'mys3', # folder inside /home/$$ssh_username/code1
+
+        # My.S3 parametersclea
+        :mys3_api_key => MY_S3_API_KEY,
+        :mys3_public_base_url => LOCAL_IP,
+        :mys3_storage_root => 'storage',
+        :mys3_max_upload_size_mb => 100,
+        :mys3_follow_symlinks => 'false',
+        :mys3_bind_host => '0.0.0.0',
+        :mys3_port => MY_S3_PORT,
+        :mys3_puma_threads_min => 4,
+        :mys3_puma_threads_max => 16,
+        :mys3_log_level => 'info',
+        :mys3_log_file => 'log/app.log',
+        :mys3_timezone => 'UTC',
+
+        # monitoring micro-service name
+        :monitoring_micro_service_name => 'storage',
+        # monitoring micro-service slots - 30 users can use one storage node max.
+        :monitoring_micro_service_slots => 30, 
+        # monitoring thresholds
+        :cpu_threshold => 50,
+        :ram_threshold => 50,
+        :disk_threshold => 50,
+
+        # monitoring processes
+        :procs => [
+            'puma',
+        ],
+        # operations
+        :install_ops => [
+            'adduser.op',
+            'hostname.op',
+            'mysaas.install.ubuntu_22_04.base.op',
+            'mysaas.install.ubuntu_22_04.nginx.op',
+            'mys3.install.op',
+            'monitoring-client.install.op',
+        ],
+        :deploy_ops => [
+            'mys3.deploy.op',
+            'monitoring-client.deploy.op', 
+        ],
+        :start_ops => [
+            'mys3.start.op',
+            'monitoring-client.start.op',
+        ],
+        :stop_ops => [
+            'mys3.stop.op',
+            'monitoring-client.stop.op',
+        ],
+        # monitoring websites
+        :monitoring_websites => [{
+            # self-monitoring of uptime and ssl - Not a good idea for monitoring the uptime
+            name:               "#{key} Storage",
+            protocol:           'https',
+            host:               "#{key.to_s}.connectionsphere.com",
+            port:               443,
+            path:               '/',
+            check_ssl_expiry:   true,
+            response_threshold: 3000, 
+        }],
+        # monitoring SSL certificates
+        :monitoring_ssl_rules => {
+            critical: 1,   # less than 1 day
+            warning:  7,   # less than 7 days
+            notice:   30   # less than 30 days
+        },
+        # custom monitoring parameter - logfiles
+        :monitoring_logfiles => [
+            {
+            # Nginx
+                name:       'nginx.access',
+                path:       '/home/blackstack/nginx.access.log',
+                pattern:    /(upstream timed out|502|503|504)/i,
+                tail_lines: 100
+            }, {
+                name:       'nginx.error',
+                path:       '/home/blackstack/nginx.error.log',
+                pattern:    /(emerg|alert|crit|error|warn|fail|refused|timeout)/i,
+                tail_lines: 100
+            }, {
+                name:       'nginx.secure,access',
+                path:       '/home/blackstack/nginx.secure.access.log',
+                pattern:    /(upstream timed out|502|503|504)/i,
+                tail_lines: 100
+            }, {
+                name:       'nginx.secure,error',
+                path:       '/home/blackstack/nginx.secure.error.log',
+                pattern:    /(emerg|alert|crit|error|warn|fail|refused|timeout)/i,
+                tail_lines: 100
+            }, {
+            # System
+                name:       'system',
+                path:       '/var/log/syslog',
+                pattern:    /error/i,
+                tail_lines: 50
+            }, {
+            }
+            # add more as needed
+        ],
+        # custom monitoring parameter - services
+        :monitoring_services => [
+            {
+                name:          'mys3_app',
+                systemd_unit:  'mys3_app.service'
+            },
+            # add more services/daemons here
+        ],
+    }.merge(
+        @t[:ssh],
+        @t[:git],
+        @t[:monitoring],
+    ))
+}
+=end
+
+=begin
+# ai nodes
+#
+#
+{
+    ai01: LOCAL_IP,
+}.map { |key, value|
+    BlackOps.add_node({
+        :name => key.to_s,
+        :ip => value.to_s,
+        :domain => DOMAIN,
+        # ssh passwords
+        :ssh_password => SSH_PASSWORD,
+        :ssh_root_password => SSH_ROOT_PASSWORD,
+        # ai configuration
+        :ai_api_key => AI_API_KEY,    
+        # monitoring micro-service name
+        :monitoring_micro_service_name => 'ai',
+        # monitoring micro-service slots - 30 users can use one ai node max.
+        :monitoring_micro_service_slots => 30, 
+        # monitoring thresholds
+        :cpu_threshold => 90,
+        :ram_threshold => 90,
+        :disk_threshold => 50,
+        
+        # monitoring processes
+        #:procs => ['puma',],
+        
+        # operations
+        :install_ops => [
+            'ai.install.op',
+            'monitoring-client.install.op',
+        ],
+        :deploy_ops => [
+            'monitoring-client.deploy.op', 
+        ],
+        :start_ops => [
+            'monitoring-client.start.op',
+        ],
+        :stop_ops => [
+            'monitoring-client.stop.op',
+        ],
+        
+        # monitoring websites
+        :monitoring_websites => [],
+        
+        # monitoring SSL certificates
+        :monitoring_ssl_rules => {},
+        
+        # custom monitoring parameter - logfiles
+        :monitoring_logfiles => [],
+        
+        # custom monitoring parameter - services
+        :monitoring_services => [],
+    }.merge(
+        @t[:ssh],
+        @t[:monitoring],
+    ))
+}
+=end
