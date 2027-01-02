@@ -12,14 +12,14 @@ Unlike traditional platforms such as n8n —which require external services or c
 
 ### Version
 
-| Component | Version |
-| --- | --- |
-| [mass.commons](https://github.com/vymeco/mass.commons) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.commons) |
-| [mass.account](https://github.com/vymeco/mass.account) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.account) |
-| [monitoring](https://github.com/vymeco/monitoring) | ![tag](https://img.shields.io/github/v/tag/vymeco/monitoring) |
-| [mass.subaccount](https://github.com/vymeco/mass.subaccount) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.subaccount) |
-| [mass.sdk](https://github.com/vymeco/mass.sdk) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.sdk) |
-| [mass.client](https://github.com/vymeco/mass.client) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.client) |
+| Component | Version | Issues | Licence | Last commit |
+| --- | --- | --- | --- | --- |
+| [mass.commons](https://github.com/vymeco/mass.commons) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.commons) | ![issues](https://img.shields.io/github/issues/vymeco/mass.commons) | ![license](https://img.shields.io/github/license/vymeco/mass.commons) | ![last commit](https://img.shields.io/github/last-commit/vymeco/mass.commons) |
+| [mass.account](https://github.com/vymeco/mass.account) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.account) | ![issues](https://img.shields.io/github/issues/vymeco/mass.account) | ![license](https://img.shields.io/github/license/vymeco/mass.account) | ![last commit](https://img.shields.io/github/last-commit/vymeco/mass.account) |
+| [monitoring](https://github.com/vymeco/monitoring) | ![tag](https://img.shields.io/github/v/tag/vymeco/monitoring) | ![issues](https://img.shields.io/github/issues/vymeco/monitoring) | ![license](https://img.shields.io/github/license/vymeco/monitoring) | ![last commit](https://img.shields.io/github/last-commit/vymeco/monitoring) |
+| [mass.subaccount](https://github.com/vymeco/mass.subaccount) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.subaccount) | ![issues](https://img.shields.io/github/issues/vymeco/mass.subaccount) | ![license](https://img.shields.io/github/license/vymeco/mass.subaccount) | ![last commit](https://img.shields.io/github/last-commit/vymeco/mass.subaccount) |
+| [mass.sdk](https://github.com/vymeco/mass.sdk) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.sdk) | ![issues](https://img.shields.io/github/issues/vymeco/mass.sdk) | ![license](https://img.shields.io/github/license/vymeco/mass.sdk) | ![last commit](https://img.shields.io/github/last-commit/vymeco/mass.sdk) |
+| [mass.client](https://github.com/vymeco/mass.client) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.client) | ![issues](https://img.shields.io/github/issues/vymeco/mass.client) | ![license](https://img.shields.io/github/license/vymeco/mass.client) | ![last commit](https://img.shields.io/github/last-commit/vymeco/mass.client) |
 
 ### Dependencies
 
