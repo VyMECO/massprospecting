@@ -10,6 +10,17 @@ MassProspecting is a powerful workflow automation platform that combines API int
 
 Unlike traditional platforms such as n8n —which require external services or custom scripts to handle browser automation— MassProspecting combines API integrations and built-in browser-based automation (RPA) in a single platform, allowing you to automate websites and web applications even when no API is available.
 
+### Version
+
+| Component | Version |
+| --- | --- |
+| [mass.commons](https://github.com/vymeco/mass.commons) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.commons) |
+| [mass.account](https://github.com/vymeco/mass.account) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.account) |
+| [monitoring](https://github.com/vymeco/monitoring) | ![tag](https://img.shields.io/github/v/tag/vymeco/monitoring) |
+| [mass.subaccount](https://github.com/vymeco/mass.subaccount) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.subaccount) |
+| [mass.sdk](https://github.com/vymeco/mass.sdk) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.sdk) |
+| [mass.client](https://github.com/vymeco/mass.client) | ![tag](https://img.shields.io/github/v/tag/vymeco/mass.client) |
+
 ### Dependencies
 
 Since MassProspecting is a **My.SaaS**-based platform, you may want to read the [My.SaaS documentation](https://github.com/vymeco/my.saas) before continue.
